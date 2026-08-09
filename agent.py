@@ -198,13 +198,21 @@ class DevOpsGuardAgent:
 
         elif incident_type == "DEPLOYMENT_CRASH":
             recommended_actions = [
+                f"Create Jira Bug ticket in DEVOPS project",
                 f"Trigger automated GitHub deployment rollback for service '{service}'",
                 f"Restart pod deployment for '{service}'",
                 f"Trigger PagerDuty high-priority alert",
                 f"Send Slack alert to #devops-alerts"
             ]
 
-            # Action 1: GitHub Rollback
+            # Action 1: Create Jira Bug Ticket in DEVOPS project
+            jira_res = create_jira_issue(
+                summary=f"Critical Deployment Crash: {service}",
+                description=f"Automated incident detected by DevOps Guard.\nService: {service}\nRoot Cause: {root_cause}"
+            )
+            executed_actions.append({"action": "jira_bug_created", "result": jira_res})
+
+            # Action 2: GitHub Rollback
             rollback_res = self.client.trigger_github_rollback(
                 repo=f"org/{service}",
                 target_ref="main",
@@ -212,11 +220,11 @@ class DevOpsGuardAgent:
             )
             executed_actions.append({"action": "github_rollback", "result": rollback_res})
 
-            # Action 2: Restart Service
+            # Action 3: Restart Service
             restart_res = self.client.restart_service(service_name=service)
             executed_actions.append({"action": "restart_service", "result": restart_res})
 
-            # Action 3: PagerDuty Incident
+            # Action 4: PagerDuty Incident
             pd_res = self.client.trigger_pagerduty_incident(
                 summary=f"Deployment Crash: {service} crashing post-release.",
                 source=service,
@@ -224,10 +232,10 @@ class DevOpsGuardAgent:
             )
             executed_actions.append({"action": "pagerduty_incident", "result": pd_res})
 
-            # Action 4: Slack Alert
+            # Action 5: Slack Alert
             slack_res = self.client.send_slack_alert(
                 channel="#devops-alerts",
-                text=f"[Deployment Crash] Triggered rollback & restarted {service}. PagerDuty INC opened.",
+                text=f"[Deployment Crash] Opened Jira Bug in DEVOPS project, triggered rollback & restarted {service}.",
                 severity=severity
             )
             executed_actions.append({"action": "slack_alert", "result": slack_res})
