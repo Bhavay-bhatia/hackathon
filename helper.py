@@ -43,9 +43,9 @@ def _dispatch_swytchcode(canonical_id: str, action: str, parameters: Dict[str, A
     return _cli_client.execute_tool(canonical_id, parameters)
 
 
-def create_jira_issue(summary: str, description: str, project: str = "DEV", issue_type: str = "Bug") -> Dict[str, Any]:
+def create_jira_issue(summary: str, description: str, project: str = "KAN", issue_type: str = "Bug") -> Dict[str, Any]:
     """
-    Dispatches Jira ticket creation via Swytchcode.
+    Dispatches Jira ticket creation via Swytchcode to the KAN project.
     """
     parameters = {
         "project": project,

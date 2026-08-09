@@ -198,14 +198,14 @@ class DevOpsGuardAgent:
 
         elif incident_type == "DEPLOYMENT_CRASH":
             recommended_actions = [
-                f"Create Jira Bug ticket in DEVOPS project",
+                f"Create Jira Bug ticket in KAN project",
                 f"Trigger automated GitHub deployment rollback for service '{service}'",
                 f"Restart pod deployment for '{service}'",
                 f"Trigger PagerDuty high-priority alert",
                 f"Send Slack alert to #devops-alerts"
             ]
 
-            # Action 1: Create Jira Bug Ticket in DEVOPS project
+            # Action 1: Create Jira Bug Ticket in KAN project
             jira_res = create_jira_issue(
                 summary=f"Critical Deployment Crash: {service}",
                 description=f"Automated incident detected by DevOps Guard.\nService: {service}\nRoot Cause: {root_cause}"
@@ -235,7 +235,7 @@ class DevOpsGuardAgent:
             # Action 5: Slack Alert
             slack_res = self.client.send_slack_alert(
                 channel="#devops-alerts",
-                text=f"[Deployment Crash] Opened Jira Bug in DEVOPS project, triggered rollback & restarted {service}.",
+                text=f"[Deployment Crash] Opened Jira Bug in KAN project, triggered rollback & restarted {service}.",
                 severity=severity
             )
             executed_actions.append({"action": "slack_alert", "result": slack_res})

@@ -40,12 +40,12 @@ def _dispatch_swytchcode(canonical_id: str, action: str, parameters: Dict[str, A
     return _cli_client.execute_tool(canonical_id, parameters)
 
 
-JIRA_PROJECT_KEY = os.getenv("JIRA_PROJECT_KEY", "DEVOPS")
+JIRA_PROJECT_KEY = os.getenv("JIRA_PROJECT_KEY", "KAN")
 
 
 def create_jira_issue(summary: str, description: str, project: Optional[str] = None, issue_type: str = "Bug") -> Dict[str, Any]:
-    """Dispatches Jira ticket creation via Swytchcode to the DEVOPS project."""
-    target_project = project or os.getenv("JIRA_PROJECT_KEY") or JIRA_PROJECT_KEY or "DEVOPS"
+    """Dispatches Jira ticket creation via Swytchcode to the KAN project."""
+    target_project = project or os.getenv("JIRA_PROJECT_KEY") or JIRA_PROJECT_KEY or "KAN"
     parameters = {
         "project": target_project,
         "summary": summary,
